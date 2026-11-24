@@ -1,0 +1,131 @@
+﻿@model List<IeradumuParvaldnieks.Domain.Entities.Ieradums>
+
+@{
+    ViewData["Title"] = "Arhivētie ieradumi";
+}
+
+<link rel="stylesheet" href="~/css/ieradumi.css" asp-append-version="true" />
+
+<div class="habit-ui">
+
+    <a asp-controller="Ieradumi"
+       asp-action="Index"
+       class="habit-back">
+        <span aria-hidden="true">←</span> Atpakaļ uz ieradumiem
+    </a>
+
+    <div class="habit-inner-heading">
+        <span class="habit-section-heading__eyebrow">
+            TAVA IERADUMU VĒSTURE
+        </span>
+
+        <h1>Arhivētie <em>ieradumi.</em></h1>
+        <p>Šeit vari apskatīt un atjaunot savus iepriekšējos ieradumus.</p>
+    </div>
+
+    @if (TempData["Paziņojums"] != null)
+    {
+        <div class="habit-alert habit-alert--success" role="status">
+            <span aria-hidden="true">✓</span>
+            <span>@TempData["Paziņojums"]</span>
+        </div>
+    }
+
+    @if (TempData["Kluda"] != null || ViewBag.Kluda != null)
+    {
+        <div class="habit-alert habit-alert--error" role="alert">
+            <span aria-hidden="true">!</span>
+            <span>@(TempData["Kluda"] ?? ViewBag.Kluda)</span>
+        </div>
+    }
+
+    <section class="habit-list-section">
+
+        <div class="habit-section-heading">
+            <div>
+                <span class="habit-section-heading__eyebrow">
+                    SAGLABĀTIE IERADUMI
+                </span>
+
+                <h2>
+                    Tavs arhīvs
+                    <span class="habit-counter">@Model.Count</span>
+                </h2>
+
+                <p>Ieradumi, kurus pašlaik vairs nepildi.</p>
+            </div>
+        </div>
+
+        @if (ViewBag.Kluda == null && Model.Count == 0)
+        {
+            <div class="habit-empty">
+                <div class="habit-empty__symbol" aria-hidden="true">◷</div>
+
+                <h3>Arhīvs pagaidām ir tukšs</h3>
+
+                <p>
+                    Kad arhivēsi kādu ieradumu,
+                    tas parādīsies šeit.
+                </p>
+
+                <a asp-controller="Ieradumi"
+                   asp-action="Index"
+                   class="habit-btn habit-btn--primary">
+                    Atpakaļ uz ieradumiem →
+                </a>
+            </div>
+        }
+        else if (ViewBag.Kluda == null)
+        {
+            <div class="habit-card-grid">
+
+                @foreach (var ieradums in Model)
+                {
+                    <article class="habit-card">
+
+                        <div class="habit-card__top">
+                            <span class="habit-card__symbol"
+                                  aria-hidden="true">◷</span>
+
+                            <span class="habit-pill habit-pill--pending">
+                                <span class="habit-pill__dot"></span>
+                                Arhivēts
+                            </span>
+                        </div>
+
+                        <h3>@ieradums.Nosaukums</h3>
+
+                        <p>
+                            @(string.IsNullOrWhiteSpace(ieradums.Apraksts)
+                                ? "Apraksts nav pievienots."
+                                : ieradums.Apraksts)
+                        </p>
+
+                        <div class="habit-card__footer">
+
+                            <a asp-controller="Ieradumi"
+                               asp-action="Details"
+                               asp-route-id="@ieradums.Id"
+                               class="habit-card__link">
+                                Skatīt ↗
+                            </a>
+
+                            <form asp-controller="Ieradumi"
+                                  asp-action="Atjaunot"
+                                  asp-route-id="@ieradums.Id"
+                                  method="post">
+
+                                <button type="submit"
+                                        class="habit-btn habit-btn--primary">
+                                    Atjaunot
+                                </button>
+                            </form>
+
+                        </div>
+                    </article>
+                }
+
+            </div>
+        }
+    </section>
+</div>

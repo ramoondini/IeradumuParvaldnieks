@@ -1,4 +1,5 @@
-﻿@model IeradumuParvaldnieks.Domain.Entities.Ieradums
+﻿@using IeradumuParvaldnieks.Domain.Enums
+@model IeradumuParvaldnieks.Domain.Entities.Ieradums
 
 @{
     ViewData["Title"] = "Ieraduma detaļas";
@@ -56,7 +57,51 @@
             <span class="habit-detail-side__date">@DateTime.Today.ToString("dd.MM.yyyy")</span>
         </aside>
     </div>
+
     <div class="habit-bottom-navigation">
-        <a asp-controller="Ieradumi" asp-action="Index" class="habit-btn habit-btn--primary"><span aria-hidden="true">←</span> Atgriezties pie saraksta</a>
+
+       
+        @if (!pabeigts && Model.Statuss == IeradumaStatuss.Aktivs)
+        {
+            <form action="@Url.Action("AtzimetIzpildi", "Ieradumi", new { id = Model.Id })"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="habit-btn habit-btn--primary">
+                    ✓ Atzīmēt kā izpildītu
+                </button>
+            </form>
+        }
+
+
+        <a asp-controller="Ieradumi"
+           asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="habit-btn habit-btn--primary">
+            ✎ Labot ieradumu
+        </a>
+
+        <a asp-controller="Ieradumi"
+           asp-action="Index"
+           class="habit-btn habit-btn--ghost">
+            ← Atpakaļ uz sarakstu
+        </a>
+
+        <form asp-controller="Ieradumi"
+              asp-action="Arhivet"
+              asp-route-id="@Model.Id"
+              method="post"
+              style="display:inline"
+              onsubmit="return confirm('Vai tiešām vēlies arhivēt šo ieradumu?')">
+
+            <button type="submit"
+                    class="habit-btn habit-btn--ghost">
+                Arhivēt ieradumu
+            </button>
+        </form>
+
     </div>
+
 </div>

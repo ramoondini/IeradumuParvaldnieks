@@ -37,5 +37,35 @@ namespace IeradumuParvaldnieks.Web.Services
             var atbilde = await httpClient.PostAsJsonAsync("ieradumi", ieradums);
             atbilde.EnsureSuccessStatusCode();
         }
+
+        //Saglabā ieraduma izmaiņas caur API
+        public async Task labotAsync(Guid id,Ieradums ieradums)
+        {
+            var atbilde = await httpClient.PutAsJsonAsync($"ieradumi/{id}", ieradums);
+            atbilde.EnsureSuccessStatusCode();
+        }
+
+        //Arhivē ieradumu izmantojot API
+        public async Task ArhivetAsync(Guid id)
+        {
+            var atbilde = await httpClient.PutAsync($"ieradumi/{id}/arhivet", null);
+
+            atbilde.EnsureSuccessStatusCode();
+        }
+
+        //Atjauno arhivētu ieradumu izmantojot API
+        public async Task AtjaunotAsync(Guid id)
+        {
+            var atbilde = await httpClient.PutAsync($"ieradumi/{id}/atjaunot", null);
+            atbilde.EnsureSuccessStatusCode();
+        }
+
+        //Atzīmēt ieradumu kā izpildītu caur API
+        public async Task AtzimetIzpildiAsync(Guid id, DateTime datums)
+        {
+            var atbilde = await httpClient.PostAsJsonAsync($"ieradumi/{id}/izpildes", new { datums });
+            atbilde.EnsureSuccessStatusCode();
+        }
+
     }
 }

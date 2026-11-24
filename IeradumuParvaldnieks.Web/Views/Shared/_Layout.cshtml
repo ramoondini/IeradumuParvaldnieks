@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/IeradumuParvaldnieks.Web.styles.css" asp-append-version="true" />
 </head>
+
 <body>
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
@@ -46,5 +47,48 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+    <div id="habit-loading" class="habit-loading" hidden>
+        <span class="habit-loading__spinner"></span>
+        <span>Notiek ielāde...</span>
+    </div>
+
+    <script>
+            const loading = document.getElementById("habit-loading");
+
+            // Parada indikatoru, saglabajot formu
+            document.addEventListener("submit", function (event) {
+                setTimeout(function () {
+                    if (!event.defaultPrevented) {
+                        loading.hidden = false;
+                    }
+                }, 0);
+            });
+
+            // Parada indikatoru, atverot citu lapu
+            document.addEventListener("click", function (event) {
+                const link = event.target.closest("a[href]");
+
+                if (!link || event.defaultPrevented ||
+                    event.button !== 0 || event.ctrlKey ||
+                    event.shiftKey || event.altKey || event.metaKey ||
+                    link.target === "_blank") {
+                    return;
+                }
+
+                const url = new URL(link.href);
+
+                if (url.origin === location.origin &&
+                    !(url.pathname === location.pathname &&
+                        url.search === location.search && url.hash)) {
+                    loading.hidden = false;
+                }
+            });
+
+            // Paslepj indikatoru, kad lapa ir atverta
+            window.addEventListener("pageshow", function () {
+                loading.hidden = true;
+            });
+    </script>
 </body>
 </html>

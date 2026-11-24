@@ -36,11 +36,24 @@
             <span class="habit-hero__tag"><span class="habit-status-light"></span> TAVS PERSONĪGAIS PĀRSKATS</span>
             <h1 id="habit-hero-title">Mazie soļi.<br /><em>Lieli rezultāti.</em></h1>
             <p>Veido labus ieradumus savā tempā. Seko līdzi tam, ko esi paveicis šodien, un turpini virzīties uz priekšu.</p>
-            <a asp-controller="Ieradumi" asp-action="Create" class="habit-btn habit-btn--white">
-                <span class="habit-btn__plus" aria-hidden="true">+</span>
-                Pievienot ieradumu
-                <span aria-hidden="true">↗</span>
-            </a>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+
+                <a asp-controller="Ieradumi"
+                   asp-action="Create"
+                   class="habit-btn habit-btn--white">
+                    <span class="habit-btn__plus" aria-hidden="true">+</span>
+                    Pievienot ieradumu
+                </a>
+
+                <a asp-controller="Ieradumi"
+                   asp-action="Arhivetie"
+                   class="habit-btn habit-btn--white">
+                    Arhivētie ieradumi ↗
+                </a>
+
+            </div>
+
         </div>
         <div class="habit-hero__progress">
             <div class="habit-progress-card">
@@ -66,6 +79,16 @@
             <span>@TempData["Paziņojums"]</span>
         </div>
     }
+
+    
+    @if (TempData["Kluda"] != null)
+    {
+        <div class="habit-alert habit-alert--error" role="alert">
+            <span aria-hidden="true">!</span>
+            <span>@TempData["Kluda"]</span>
+        </div>
+    }
+
 
     @if (ViewBag.Kluda != null)
     {

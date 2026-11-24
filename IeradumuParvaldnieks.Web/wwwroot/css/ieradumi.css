@@ -256,3 +256,38 @@ body:has(.habit-ui) .navbar .nav-link:hover { color: #5952dc !important; }
 @media (prefers-reduced-motion: reduce) {
     .habit-ui *, .habit-ui *::before, .habit-ui *::after { transition: none !important; animation: none !important; }
 }
+
+/* Ielades indikators */
+.habit-loading[hidden] {
+    display: none;
+}
+
+.habit-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(246, 247, 251, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #655cf2;
+    font-size: 16px;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+}
+
+.habit-loading__spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #dedbff;
+    border-top-color: #655cf2;
+    border-radius: 50%;
+    animation: habit-spin 0.7s linear infinite;
+}
+
+@keyframes habit-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,126 @@
+﻿@model IeradumuParvaldnieks.Web.Models.IeradumaLabosanasModelis
+@using IeradumuParvaldnieks.Domain.Enums
+
+@{
+    ViewData["Title"] = "Labot ieradumu";
+}
+
+<link rel="stylesheet" href="~/css/ieradumi.css" asp-append-version="true" />
+
+<div class="habit-ui habit-ui--create">
+    <a asp-controller="Ieradumi" asp-action="Details"
+       asp-route-id="@Model.Id" class="habit-back">
+        <span aria-hidden="true">←</span> Atpakaļ uz ieradumu
+    </a>
+
+    <div class="habit-inner-heading">
+        <span class="habit-section-heading__eyebrow">PILNVEIDO SAVU RITMU</span>
+        <h1>Rediģē savu <em>ieradumu.</em></h1>
+        <p>Maini ieraduma informāciju, saglabājot jau paveikto.</p>
+    </div>
+
+    <div class="habit-form-grid">
+        <section class="habit-form-card">
+            <div class="habit-form-card__header">
+                <div class="habit-form-card__icon" aria-hidden="true">✎</div>
+                <div>
+                    <h2>Ieraduma informācija</h2>
+                    <p>Veic nepieciešamās izmaiņas un saglabā tās.</p>
+                </div>
+            </div>
+
+            <form asp-controller="Ieradumi" asp-action="Edit"
+                  method="post" class="habit-form">
+
+                <input asp-for="Id" type="hidden" />
+
+                <div asp-validation-summary="All"
+                     class="habit-validation-summary"
+                     role="alert"></div>
+
+                <div class="habit-form-group">
+                    <label asp-for="Nosaukums" class="habit-label">
+                        Ieraduma nosaukums
+                        <span aria-hidden="true">*</span>
+                    </label>
+
+                    <input asp-for="Nosaukums"
+                           class="habit-input"
+                           maxlength="100" />
+
+                    <span asp-validation-for="Nosaukums"
+                          class="habit-validation-message"></span>
+                </div>
+
+                <div class="habit-form-group">
+                    <label asp-for="Apraksts" class="habit-label">
+                        Apraksts
+                        <span class="habit-optional">Neobligāti</span>
+                    </label>
+
+                    <textarea asp-for="Apraksts"
+                              class="habit-input habit-textarea"
+                              rows="4"></textarea>
+
+                    <span asp-validation-for="Apraksts"
+                          class="habit-validation-message"></span>
+                </div>
+
+                <div class="habit-form-group">
+                    <label asp-for="Biezums" class="habit-label">
+                        Atkārtošanās biežums
+                    </label>
+
+                    <div class="habit-select-wrap">
+                        <select asp-for="Biezums"
+                                asp-items="Html.GetEnumSelectList<AtkartojumaBiezums>()"
+                                class="habit-input habit-select">
+                        </select>
+                    </div>
+
+                    <span asp-validation-for="Biezums"
+                          class="habit-validation-message"></span>
+                </div>
+
+                <div class="habit-form-actions">
+                    <button type="submit"
+                            class="habit-btn habit-btn--primary">
+                        Saglabāt izmaiņas
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <a asp-controller="Ieradumi"
+                       asp-action="Details"
+                       asp-route-id="@Model.Id"
+                       class="habit-btn habit-btn--ghost">
+                        Atcelt
+                    </a>
+                </div>
+            </form>
+        </section>
+
+        <aside class="habit-create-aside">
+            <div class="habit-create-aside__orbit" aria-hidden="true">
+                <span>✳</span>
+            </div>
+
+            <span class="habit-create-aside__eyebrow">
+                TAVS PROGRESS
+            </span>
+
+            <h2>Katrs solis<br /><em>ir svarīgs.</em></h2>
+
+            <p>
+                Ieradumi laika gaitā var mainīties.
+                Pielāgo tos saviem mērķiem un turpini
+                virzīties uz priekšu.
+            </p>
+
+            <div class="habit-create-aside__foot">
+                <span class="habit-create-aside__foot-icon"
+                      aria-hidden="true">✦</span>
+                <span>Mazie soļi veido lielas pārmaiņas.</span>
+            </div>
+        </aside>
+    </div>
+</div>
