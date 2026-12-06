@@ -138,7 +138,7 @@
         else if (ViewBag.Kluda == null && Model != null)
         {
             <div class="habit-card-grid">
-                @foreach (var ieradums in Model)
+                @foreach (var ieradums in Model ?? new List<IeradumuParvaldnieks.Domain.Entities.Ieradums>())
                 {
                     var pabeigts = ieradums.IrPabeigts(sodien);
                     <article class="habit-card @(pabeigts ? "habit-card--complete" : "")">

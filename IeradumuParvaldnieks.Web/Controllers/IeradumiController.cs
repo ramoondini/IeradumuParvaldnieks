@@ -129,7 +129,7 @@ namespace IeradumuParvaldnieks.Web.Controllers
                     Id = ieradums.Id,
                     Nosaukums = ieradums.Nosaukums,
                     Apraksts = ieradums.Apraksts,
-                    Biezums = ieradums.Atkartosana.Biezums
+                    Biezums = ieradums.Atkartosana?.Biezums ?? default
                 };
 
                 return View(modelis);
@@ -167,7 +167,10 @@ namespace IeradumuParvaldnieks.Web.Controllers
 
                 ieradums.Nosaukums = modelis.Nosaukums.Trim();
                 ieradums.Apraksts = modelis.Apraksts;
-                ieradums.Atkartosana.Biezums = modelis.Biezums;
+                if (ieradums.Atkartosana != null)
+                {
+                    ieradums.Atkartosana.Biezums = modelis.Biezums;
+                }
 
                 await apiService.labotAsync(ieradums.Id, ieradums);
 

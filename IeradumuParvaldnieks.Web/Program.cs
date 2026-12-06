@@ -30,9 +30,10 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// Atver ieradumu sarakstu ka galveno lapu
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Ieradumi}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 
